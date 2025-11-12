@@ -9,6 +9,8 @@ const PORT = 8000
 // Import Required Modules
 const express = require("express")
 
+const {runQueries} = require('../server/database.js')
+
 const app = express() 
 
 // Serve static files from the "/var/www/html" directory 
@@ -140,7 +142,7 @@ app.get('/flights/:airport_code', async (request, response) => {
           console.log(" +++++++++ calling runQueries() +++++++++++++++")
           
           // Used for lab 7
-          // runQueries(json)
+          runQueries(json)
 
           console.log(" +++++++++ completed runQueries() +++++++++++++++")
 
